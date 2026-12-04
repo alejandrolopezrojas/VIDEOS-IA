@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Editorial Tactile Video Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles/theme.css">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  </head>
+  <body>
+    <main id="composition" data-composition-id="episode" data-start="0" data-width="1920" data-height="1080">
+      <div id="stage" aria-label="Video composition"></div>
+    </main>
+    <script type="module">
+      import { buildEpisode } from "./engine/timelineBuilder.js";
+
+      try {
+        const response = await fetch("../data/episodio.json");
+        if (!response.ok) throw new Error(`Episode JSON request failed: ${response.status}`);
+        const episode = await response.json();
+        const result = await buildEpisode(episode);
+        window.__timelines = window.__timelines || {};
+        window.__timelines.episode = result.timeline;
+        window.__episodeDuration = result.duration;
+      } catch (error) {
+        console.error("Could not initialize the episode composition.", error);
+        document.body.innerHTML = `<pre class="fatal-error">${String(error.message || error)}</pre>`;
+        throw error;
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "editorial-tactile-video-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "JSON-driven 1080p/60fps HyperFrames engine for editorial science videos.",
+  "scripts": {
+    "preview": "hyperframes preview .",
+    "render": "hyperframes render -c src/index.html -o renders/episode.mp4 --fps 60 --quality high",
+    "lint:video": "hyperframes lint src",
+    "sfx:generate": "powershell -ExecutionPolicy Bypass -File scripts/generate-sfx.ps1"
+  },
+  "devDependencies": {
+    "hyperframes": "latest"
+  }
+}

@@ -1,0 +1,174 @@
+:root {
+  color-scheme: dark;
+  --canvas: #09090e;
+  --grid: #141420;
+  --surface: #13131c;
+  --surface-raised: #171724;
+  --border: #2a2a3e;
+  --purple: #9333ea;
+  --purple-light: #a855f7;
+  --yellow: #facc15;
+  --coral: #fb7185;
+  --white: #f8fafc;
+  --muted: #a1a1b5;
+  --safe-x: 90px;
+  --safe-y: 80px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--canvas); }
+body { color: var(--white); }
+#composition {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background-color: var(--canvas);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+#stage, .scene {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+}
+.scene { opacity: 0; }
+.safe-area {
+  position: absolute;
+  inset: var(--safe-y) var(--safe-x);
+}
+.eyebrow, .mono, .metric-value, .chapter-number, .debug-overlay, .terminal-line {
+  font-family: "JetBrains Mono", monospace;
+}
+.eyebrow {
+  color: var(--purple-light);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.scene-title {
+  max-width: 1500px;
+  margin: 18px 0 0;
+  font-size: 62px;
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+.scene-subtitle {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 28px;
+  line-height: 1.4;
+}
+.panel {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .28);
+}
+.paper-frame {
+  position: absolute;
+  overflow: hidden;
+  border: 2px solid var(--white);
+  background: var(--surface-raised);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .42);
+  transform-origin: center;
+}
+.paper-frame img, .demo-media img, .demo-media video, .meme-media img, .meme-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.highlight {
+  position: absolute;
+  border: 2px solid var(--purple-light);
+  background: rgba(168, 85, 247, .18);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.sticker {
+  position: absolute;
+  z-index: 4;
+  padding: 14px 22px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: var(--yellow);
+  color: #17120a;
+  font-size: 22px;
+  font-weight: 800;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, .3);
+}
+.node-card {
+  position: absolute;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: center;
+}
+.node-card strong { font-size: 28px; }
+.node-card span { margin-top: 12px; color: var(--muted); font-size: 19px; line-height: 1.4; }
+.diagram-link { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.chart-row { position: absolute; left: 120px; display: flex; align-items: center; gap: 24px; width: 1680px; }
+.chart-label { width: 310px; font-size: 24px; }
+.chart-track { position: relative; flex: 1; height: 42px; overflow: hidden; border: 1px solid var(--border); background: var(--surface-raised); }
+.chart-bar { height: 100%; width: 0; background: var(--purple); }
+.chart-value { width: 150px; color: var(--yellow); text-align: right; font-size: 23px; }
+.metric-card { position: absolute; inset: 280px 360px auto; padding: 62px; text-align: center; }
+.metric-value { margin-top: 25px; color: var(--yellow); font-size: 126px; font-weight: 600; }
+.demo-window { position: absolute; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.demo-header { display: flex; align-items: center; gap: 12px; height: 58px; padding: 0 22px; border-bottom: 1px solid var(--border); color: var(--muted); font: 500 18px "JetBrains Mono", monospace; }
+.demo-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--coral); }
+.demo-content { height: calc(100% - 58px); overflow: hidden; }
+.terminal-content { padding: 30px; color: #d7d7e8; font: 500 22px/1.8 "JetBrains Mono", monospace; }
+.terminal-line { opacity: 0; }
+.terminal-cursor { display: inline-block; width: 12px; height: 24px; margin-left: 6px; background: var(--purple-light); vertical-align: middle; }
+.split-divider { position: absolute; z-index: 2; top: 0; bottom: 0; left: 50%; width: 4px; background: var(--purple-light); transform: scaleY(0); transform-origin: center; }
+.split-label { position: absolute; z-index: 3; top: 20px; padding: 8px 14px; background: var(--surface); font: 600 18px "JetBrains Mono", monospace; }
+.meme-media { position: absolute; left: 360px; top: 190px; width: 1200px; height: 675px; overflow: hidden; border: 2px solid var(--white); background: var(--surface); }
+.chapter-number { color: var(--purple-light); font-size: 34px; letter-spacing: .08em; }
+.chapter-card { position: absolute; top: 305px; left: 180px; width: 1560px; }
+.summary-list { display: grid; gap: 18px; max-width: 900px; margin: 34px 0 0; padding: 0; list-style: none; color: #dedeea; font-size: 26px; }
+.summary-list li::before { content: "→"; margin-right: 14px; color: var(--purple-light); }
+.affiliate-card { position: absolute; right: 0; bottom: 0; width: 500px; padding: 26px; }
+.affiliate-card strong { display: block; margin: 12px 0; color: var(--yellow); font-size: 28px; }
+.affiliate-card p { color: var(--muted); font-size: 19px; }
+.debug-overlay {
+  position: absolute;
+  z-index: 20;
+  top: 20px;
+  left: 20px;
+  padding: 12px 16px;
+  border: 1px solid var(--purple-light);
+  background: #09090e;
+  color: var(--yellow);
+  font-size: 16px;
+}
+.debug-grid {
+  position: absolute;
+  z-index: 19;
+  inset: 80px 90px;
+  border: 1px dashed rgba(250, 204, 21, .5);
+  background-image: linear-gradient(rgba(250, 204, 21, .12) 1px, transparent 1px), linear-gradient(90deg, rgba(250, 204, 21, .12) 1px, transparent 1px);
+  background-size: 100px 100px;
+  pointer-events: none;
+}
+.debug-grid::before {
+  position: absolute;
+  top: -25px;
+  left: 0;
+  color: var(--yellow);
+  content: "x: 90px → 1830px · y: 80px → 1000px · grid: 100px";
+  font: 14px "JetBrains Mono", monospace;
+}
+.fatal-error { position: fixed; inset: 20px; z-index: 50; color: var(--coral); white-space: pre-wrap; font: 18px/1.5 "JetBrains Mono", monospace; }

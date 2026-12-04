@@ -1,0 +1,107 @@
+{
+  "titulo": "Why Small AI Models Can Be Surprisingly Fast",
+  "resolucion": {
+    "ancho": 1920,
+    "alto": 1080,
+    "fps": 60
+  },
+  "debug_overlay": false,
+  "musica_src": "../assets/music/ambient-bed.mp3",
+  "musica_volumen": 0.1,
+  "escenas": [
+    {
+      "tipo": "EVIDENCIA_PAPER",
+      "duracion_segundos": 8,
+      "kicker": "THE CLAIM",
+      "titulo": "A smaller model can still win",
+      "subtitulo": "The trick is often better engineering, not magic.",
+      "imagen": "../assets/images/paper-placeholder.svg",
+      "camara": "zoom_in",
+      "resaltados": [
+        {
+          "segundo": 2.2,
+          "x": 520,
+          "y": 575,
+          "ancho": 730,
+          "alto": 48,
+          "color": "#FACC15",
+          "flecha": { "x1": 1370, "y1": 520, "x2": 1270, "y2": 580 }
+        }
+      ],
+      "sticker": { "texto": "TINY, BUT QUICK", "segundo": 3.5, "rotacion": 5, "x": 1390, "y": 270 },
+      "sfx": [
+        { "tipo": "paper", "at_second": 0.2 },
+        { "tipo": "pop", "at_second": 3.5 }
+      ]
+    },
+    {
+      "tipo": "DIAGRAMA_ADITIVO",
+      "duracion_segundos": 10,
+      "kicker": "THE PIPELINE",
+      "titulo": "Three knobs change the speed",
+      "subtitulo": "Each step trims work the chip does not need to do.",
+      "nodos": [
+        { "titulo": "Quantize", "descripcion": "Use fewer bits per weight", "segundo": 0.4 },
+        { "titulo": "Prune", "descripcion": "Skip redundant connections", "segundo": 2.2, "destacado": true },
+        { "titulo": "Compile", "descripcion": "Map work to the hardware", "segundo": 4.1 }
+      ],
+      "conexiones": [
+        { "desde": 0, "hasta": 1, "segundo": 1.5 },
+        { "desde": 1, "hasta": 2, "segundo": 3.4 }
+      ],
+      "sfx": [{ "tipo": "whoosh", "at_second": 1.5 }]
+    },
+    {
+      "tipo": "GRAFICA_BENCHMARK",
+      "duracion_segundos": 8,
+      "variante": "barras_horizontales",
+      "kicker": "A FAIR COMPARISON",
+      "titulo": "Same task. Different latency.",
+      "items": [
+        { "etiqueta": "Full-size model", "valor": 92, "segundo": 0.5 },
+        { "etiqueta": "Optimized small", "valor": 48, "segundo": 1.8, "destacado": true },
+        { "etiqueta": "Tiny baseline", "valor": 24, "segundo": 3.1 }
+      ],
+      "sufijo": " ms"
+    },
+    {
+      "tipo": "VISOR_DEMO",
+      "duracion_segundos": 10,
+      "modo": "terminal",
+      "kicker": "UNDER THE HOOD",
+      "titulo": "The chip gets a simpler job",
+      "lineas": [
+        "> load optimized weights",
+        "precision: int8  (was: fp16)",
+        "memory traffic: lower",
+        "result: same useful answer, sooner"
+      ],
+      "linea_segundos": [0.5, 1.8, 3.1, 4.5],
+      "sfx": [{ "tipo": "pop", "at_second": 4.6 }]
+    },
+    {
+      "tipo": "PAUSA_MEME",
+      "duracion_segundos": 3,
+      "titulo": "The GPU, finally getting a coffee break",
+      "imagen": "../assets/images/coffee-break.svg",
+      "sfx": [{ "tipo": "thud", "at_second": 0.4 }]
+    },
+    {
+      "tipo": "TARJETA_CAPITULO_CIERRE",
+      "duracion_segundos": 11,
+      "modo": "cierre",
+      "kicker": "TAKEAWAYS",
+      "titulo": "Small models. Big practical wins.",
+      "resumen": [
+        "Quantization reduces weight precision and memory traffic.",
+        "Pruning and compilation can remove avoidable work.",
+        "Benchmark quality and speed on your actual hardware."
+      ],
+      "herramienta": {
+        "nombre": "Your local model runner",
+        "descripcion": "Try a compact model before scaling up."
+      },
+      "cta": "See tools and sources in the description."
+    }
+  ]
+}

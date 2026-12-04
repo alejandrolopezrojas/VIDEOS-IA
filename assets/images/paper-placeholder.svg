@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650">
+  <rect width="1200" height="650" fill="#f8fafc"/>
+  <rect x="52" y="46" width="1096" height="558" rx="8" fill="#fff" stroke="#d4d4df" stroke-width="2"/>
+  <text x="88" y="112" fill="#171724" font-family="Arial,sans-serif" font-size="27" font-weight="700">RESEARCH NOTE · SYSTEMS &amp; AI</text>
+  <text x="88" y="176" fill="#171724" font-family="Arial,sans-serif" font-size="39" font-weight="700">Efficient models can do more</text>
+  <text x="88" y="224" fill="#505061" font-family="Arial,sans-serif" font-size="22">A practical look at smaller neural networks on modern hardware.</text>
+  <g fill="#c6c6d0">
+    <rect x="88" y="288" width="960" height="13" rx="6"/><rect x="88" y="318" width="1020" height="13" rx="6"/>
+    <rect x="88" y="348" width="920" height="13" rx="6"/><rect x="88" y="378" width="980" height="13" rx="6"/>
+    <rect x="88" y="436" width="1000" height="13" rx="6"/><rect x="88" y="466" width="930" height="13" rx="6"/>
+    <rect x="88" y="496" width="1010" height="13" rx="6"/><rect x="88" y="526" width="790" height="13" rx="6"/>
+  </g>
+  <text x="88" y="579" fill="#9333ea" font-family="Arial,sans-serif" font-size="18" font-weight="700">DEMO ARTWORK — REPLACE WITH A CLEARED SOURCE IMAGE</text>
+</svg>
